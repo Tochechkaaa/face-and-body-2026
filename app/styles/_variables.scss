@@ -24,7 +24,7 @@ $color-white: #ffffff;
 $gradient-burgundy: linear-gradient(270deg, #712f3b 0%, #451a22 100%);
 
 // --- Типографіка ------------------------------------------------
-//   --font-body    → Cera Pro (фолбек Jost, поки немає файлів Cera)
+//   --font-body    → Cera Pro (app/fonts)
 //   --font-serif   → Georgia (системний)
 //   --font-button  → Fixel Text Medium (кнопки)
 $font-body: var(--font-body), "Cera Pro", system-ui, sans-serif;

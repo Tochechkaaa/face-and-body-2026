@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
-import { Jost } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.scss";
 
 // ── Шрифти ──
-// Cera Pro (основний шрифт макета) — комерційний, файлів у проєкті немає.
-// Поки що фолбек — Jost (геометричний гротеск з кирилицею).
-// Щоб підключити Cera Pro: покласти woff2 в app/fonts/ і замінити `body` на localFont.
+// Cera Pro (основний шрифт макета) — Regular і Medium, інші накреслення не використовуються.
 // Georgia (цифри, ціни, «2026») — системний шрифт, підключення не потребує.
 // Fixel Text Medium — кнопки.
 
-const body = Jost({
+const body = localFont({
   variable: "--font-body",
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
   display: "swap",
+  src: [
+    { path: "./fonts/CeraPro-Regular.woff", weight: "400", style: "normal" },
+    { path: "./fonts/CeraPro-Medium.woff", weight: "500", style: "normal" },
+  ],
 });
 
 const button = localFont({
