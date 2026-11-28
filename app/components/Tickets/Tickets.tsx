@@ -1,7 +1,8 @@
 "use client";
 
 import { useInView } from "../../lib/useInView";
-import { RECORDING_LINK, RECORDING_PRICE_NOW, RECORDING_PRICE_OLD } from "../../lib/recordingOffer";
+import { RECORDING_LINK } from "../../lib/recordingOffer";
+import { useRecordingPrices } from "../../lib/recordingPrices";
 import { Button } from "../Button/Button";
 import styles from "./Tickets.module.scss";
 
@@ -14,6 +15,7 @@ const FEATURES = [
 
 export function Tickets() {
   const [ref, inView] = useInView<HTMLUListElement>({ threshold: 0.2 });
+  const prices = useRecordingPrices();
 
   return (
     <section className={styles.tickets} id="tickets">
@@ -31,10 +33,12 @@ export function Tickets() {
                   <img className={styles.icon} src="/images/tickets/online.svg" alt="" width={31} height={31} />
                 </div>
 
-                <div className={styles.offer}>
-                  <s className={styles.priceOld}>{RECORDING_PRICE_OLD}</s>
-                  <p className={styles.discountLabel}>Зі знижкою</p>
-                  <p className={styles.price}>{RECORDING_PRICE_NOW}</p>
+                <div className={styles.offer} style={{ opacity: prices.ready ? 1 : 0, transition: "opacity 0.2s" }}>
+                  <s className={styles.priceOld}>{prices.old}</s>
+                  <p className={styles.discountLabel}>
+                    {prices.promo ? `Black Friday −${prices.discount}%` : `Зі знижкою −${prices.discount}%`}
+                  </p>
+                  <p className={styles.price}>{prices.now}</p>
                 </div>
 
                 <ul className={styles.features}>

@@ -201,6 +201,53 @@
   }
 }
 
+// Ціни поруч із кнопкою; на мобілці (column-reverse) — над кнопкою
+.prices {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 0 16px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  @include mobile {
+    margin: 0 0 16px;
+  }
+}
+
+.pricesReady {
+  opacity: 1;
+}
+
+.priceOld {
+  font-size: 18px;
+  color: rgba($color-cream, 0.6);
+  text-decoration-thickness: 1.5px;
+}
+
+.priceNew {
+  font-family: $font-serif;
+  font-size: 34px;
+  line-height: 1.1;
+  color: $color-cream;
+
+  @include mobile {
+    font-size: 30px;
+  }
+}
+
+.badge {
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: $color-gold;
+  color: #461a23;
+  font-family: $font-button;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
 // --- Анімація появи (на завантаженні сторінки) -------------------
 // 1) рядки заголовка «виїжджають» з-під маски, 2) опис, 3) кнопка.
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);

@@ -1,6 +1,7 @@
-import { RECORDING_LINK, RECORDING_PRICE_NOW, RECORDING_PRICE_OLD } from "../../lib/recordingOffer";
+import { RECORDING_LINK } from "../../lib/recordingOffer";
 import { Button } from "../Button/Button";
 import styles from "./Recording.module.scss";
+import { RecordingPrices } from "./RecordingPrices";
 
 // Блок після першого екрана (як на лендингу Косметологіки): запис конгресу + ціни.
 export function Recording() {
@@ -23,10 +24,7 @@ export function Recording() {
             Придбати запис конгресу
           </Button>
 
-          <p className={styles.prices}>
-            <span className={styles.priceNew}>{RECORDING_PRICE_NOW}</span>
-            <s className={styles.priceOld}>{RECORDING_PRICE_OLD}</s>
-          </p>
+          <RecordingPrices />
         </div>
       </div>
     </section>

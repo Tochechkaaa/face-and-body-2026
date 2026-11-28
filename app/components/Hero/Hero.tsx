@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "../../lib/useInView";
 import { RECORDING_LINK } from "../../lib/recordingOffer";
+import { useRecordingPrices } from "../../lib/recordingPrices";
 import { Button } from "../Button/Button";
 import { EventMeta } from "../EventMeta/EventMeta";
 import styles from "./Hero.module.scss";
@@ -12,6 +13,7 @@ const PARALLAX = 14;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const prices = useRecordingPrices();
 
   // Фон ледь рухається за курсором (тільки пристрої з мишею).
   useEffect(() => {
@@ -78,6 +80,16 @@ export function Hero() {
           <Button href={RECORDING_LINK} variant="light" className={styles.cta}>
             Придбати запис
           </Button>
+
+          {/* Ціна «до / після» + знижка (Black Friday до 01.12, далі звичайна) — lib/recordingPrices.ts */}
+          <p
+            className={`${styles.prices} ${prices.ready ? styles.pricesReady : ""}`}
+            aria-label={`${prices.now} замість ${prices.old}, знижка ${prices.discount}%`}
+          >
+            <s className={styles.priceOld}>{prices.old}</s>
+            <span className={styles.priceNew}>{prices.now}</span>
+            <span className={styles.badge}>−{prices.discount}%</span>
+          </p>
         </div>
       </div>
     </section>

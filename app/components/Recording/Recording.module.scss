@@ -96,6 +96,18 @@
   }
 }
 
+.badge {
+  align-self: center;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: $gradient-burgundy;
+  color: $color-cream-2;
+  font-family: $font-button;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
 .priceOld {
   font-size: 22px;
   color: $color-muted;
