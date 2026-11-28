@@ -1,4 +1,4 @@
-import { TICKETS_HREF } from "../../lib/nav";
+import { RECORDING_LINK } from "../../lib/recordingOffer";
 import { Button } from "../Button/Button";
 import { EventMeta } from "../EventMeta/EventMeta";
 import styles from "./Cta.module.scss";
@@ -31,8 +31,8 @@ export function Cta() {
         <p className={styles.big}>
           Побачимось на <em>FACE&amp;BODY 2026</em>
         </p>
-        <Button href={TICKETS_HREF} variant="light" className={styles.button}>
-          Придбати квиток
+        <Button href={RECORDING_LINK} variant="light" className={styles.button}>
+          Придбати запис
         </Button>
       </div>
     </section>

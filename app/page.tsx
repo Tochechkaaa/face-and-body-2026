@@ -1,5 +1,6 @@
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
+import { Recording } from "./components/Recording/Recording";
 import { About } from "./components/About/About";
 import { Deck } from "./components/Deck/Deck";
 import { Audience } from "./components/Audience/Audience";
@@ -22,6 +23,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Recording />
         <About />
         <Deck />
         <Audience />

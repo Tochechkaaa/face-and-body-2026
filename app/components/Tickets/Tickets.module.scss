@@ -50,6 +50,50 @@
   display: flex;
 }
 
+// Одна картка (запис конгресу) — по центру, ширина як у колишньої картки квитка
+.list.listSingle {
+  grid-template-columns: minmax(0, 466px);
+  justify-content: center;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listSingle .ticket,
+.listSingle .card {
+  min-height: 0;
+}
+
+.offer {
+  position: relative;
+  margin-top: 40px;
+  padding: 0 6px;
+}
+
+.priceOld {
+  display: inline-block;
+  font-family: $font-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  color: $color-muted;
+  text-decoration-thickness: 1.5px;
+}
+
+.discountLabel {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-burgundy;
+}
+
+.online .offer .price {
+  margin-top: 2px;
+  padding: 0;
+}
+
 // Зовнішня бежева підкладка
 .ticket {
   flex: 1;

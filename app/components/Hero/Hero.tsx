@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "../../lib/useInView";
-import { TICKETS_HREF } from "../../lib/nav";
+import { RECORDING_LINK } from "../../lib/recordingOffer";
 import { Button } from "../Button/Button";
 import { EventMeta } from "../EventMeta/EventMeta";
 import styles from "./Hero.module.scss";
@@ -38,7 +37,7 @@ export function Hero() {
 
   return (
     <section className={styles.hero} id="top" ref={sectionRef}>
-      {/* Фон обрізається окремо, щоб плашка sold out могла виходити за низ секції */}
+      {/* Фон обрізається окремо від секції */}
       <div className={styles.backdrop}>
         <picture className={styles.bg}>
           <source media="(max-width: 767px)" srcSet="/images/mobile/hero-bg.webp" />
@@ -76,21 +75,10 @@ export function Hero() {
         </div>
 
         <div className={styles.actions}>
-          <Button href={TICKETS_HREF} variant="light" className={styles.cta}>
-            Придбати квиток
+          <Button href={RECORDING_LINK} variant="light" className={styles.cta}>
+            Придбати запис
           </Button>
-          <Image className={styles.badge} src="/images/hero/bpr.png" alt="8 балів БПР" width={162} height={100} />
         </div>
-      </div>
-
-      <div className={styles.stampLayer}>
-        <Image
-          className={styles.stamp}
-          src="/images/hero/sold-out-gold.png"
-          alt="Sold out: Simple + VIP"
-          width={1320}
-          height={640}
-        />
       </div>
     </section>
   );

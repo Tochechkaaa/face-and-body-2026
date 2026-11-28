@@ -5,7 +5,7 @@ export const NAV_ITEMS = [
   { label: "Спікери", href: "#speakers" },
   { label: "Expo zone", href: "#expo" },
   { label: "Партнери", href: "#partners" },
-  { label: "Квитки", href: "#tickets" },
+  { label: "Запис", href: "#tickets" },
   { label: "Локація", href: "#location" },
   { label: "FAQ", href: "#faq" },
 ];

@@ -19,7 +19,7 @@ function TalkRow({ talk }: { talk: Talk }) {
         {talk.speakers.map((s) => (
           <div key={s.name} className={styles.speaker}>
             <p className={styles.speakerName}>{s.name}</p>
-            <p className={styles.speakerBio}>{s.bio}</p>
+            {s.bio && <p className={styles.speakerBio}>{s.bio}</p>}
           </div>
         ))}
       </div>
