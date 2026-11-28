@@ -22,6 +22,7 @@ const SPEAKERS = [
   { name: "Наталія Дашевська", photo: "nataliia-dashevska" },
   { name: "Катерина Дзень", photo: "kateryna-dzen" },
   { name: "Сергій Дрига", photo: "serhii-dryha" },
+  { name: "Наталія Дубова", photo: "nataliia-dubova" },
   { name: "Тетяна Єпіфанцева", photo: "tetiana-iepifantseva" },
   { name: "Назар Заник", photo: "nazar-zanyk" },
   { name: "Андрій Зіменковський", photo: "andrii-zimenkovskyi" },
