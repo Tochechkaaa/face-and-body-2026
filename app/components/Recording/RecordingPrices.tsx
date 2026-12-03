@@ -10,8 +10,8 @@ export function RecordingPrices() {
   return (
     <p className={styles.prices} style={{ opacity: prices.ready ? 1 : 0, transition: "opacity 0.2s" }}>
       <span className={styles.priceNew}>{prices.now}</span>
-      <s className={styles.priceOld}>{prices.old}</s>
-      <span className={styles.badge}>−{prices.discount}%</span>
+      {prices.discount > 0 && <s className={styles.priceOld}>{prices.old}</s>}
+      {prices.discount > 0 && <span className={styles.badge}>−{prices.discount}%</span>}
     </p>
   );
 }

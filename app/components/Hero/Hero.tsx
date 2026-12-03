@@ -84,11 +84,13 @@ export function Hero() {
           {/* Ціна «до / після» + знижка (Black Friday до 01.12, далі звичайна) — lib/recordingPrices.ts */}
           <p
             className={`${styles.prices} ${prices.ready ? styles.pricesReady : ""}`}
-            aria-label={`${prices.now} замість ${prices.old}, знижка ${prices.discount}%`}
+            aria-label={
+              prices.discount > 0 ? `${prices.now} замість ${prices.old}, знижка ${prices.discount}%` : prices.now
+            }
           >
-            <s className={styles.priceOld}>{prices.old}</s>
+            {prices.discount > 0 && <s className={styles.priceOld}>{prices.old}</s>}
             <span className={styles.priceNew}>{prices.now}</span>
-            <span className={styles.badge}>−{prices.discount}%</span>
+            {prices.discount > 0 && <span className={styles.badge}>−{prices.discount}%</span>}
           </p>
         </div>
       </div>

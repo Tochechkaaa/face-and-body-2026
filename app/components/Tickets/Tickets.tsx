@@ -34,10 +34,14 @@ export function Tickets() {
                 </div>
 
                 <div className={styles.offer} style={{ opacity: prices.ready ? 1 : 0, transition: "opacity 0.2s" }}>
-                  <s className={styles.priceOld}>{prices.old}</s>
-                  <p className={styles.discountLabel}>
-                    {prices.promo ? `Black Friday −${prices.discount}%` : `Зі знижкою −${prices.discount}%`}
-                  </p>
+                  {prices.discount > 0 && (
+                    <>
+                      <s className={styles.priceOld}>{prices.old}</s>
+                      <p className={styles.discountLabel}>
+                        {prices.promo ? `Black Friday −${prices.discount}%` : `Зі знижкою −${prices.discount}%`}
+                      </p>
+                    </>
+                  )}
                   <p className={styles.price}>{prices.now}</p>
                 </div>
 
